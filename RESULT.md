@@ -1,0 +1,38 @@
+# 交付结果总览
+
+> 更新时间：2026-12-26 07:23 · 联系邮箱：282015619@qq.com
+
+## 1. 全网需求调研
+
+见 `RESEARCH.md`。核心结论：2026 年技能市场 25,000+（ClawHub 18,500、Claude Code 4,200、skills.sh 87,000+），40% Fortune 500 已内部部署；安装量中位数仅 47 次，Top 100 占 60% 安装量，**机会在细分而非泛化**。增速最快：安全分析 +180%、文档生成 +150%、数据分析 +120%；付费最好卖：测试、代码审查、框架脚手架、DevOps、文档。变现实话：Agensi 头部 $500–3,000/月、**中位数 <$50/月**；ClawHub 不支持付费。
+
+## 2. 制作的 4 个技能（均带可执行脚本，非 prompt 包装）
+
+| 技能 slug | 能力 | 附带脚本 |
+|---|---|---|
+| `owasp-api-security-review` | OWASP API Top 10 分级审查 + BOLA/BFLA 判断 + 修复代码 + 门禁结论 | `scripts/scan_api.py` |
+| `pytest-contract-tests` | 契约矩阵 + fixture 作用域规范 + 无效测试体检 | `scripts/test_lint.py` |
+| `release-notes-from-diff` | Conventional Commits → CHANGELOG/PR 描述 + 破坏性变更置顶 | `scripts/parse_commits.py` |
+| `sql-query-guard` | 索引失效 6 模式 + NULL 陷阱 + 危险 DML 阻断 + EXPLAIN 验证点 | `scripts/analyze_sql.py` |
+
+质量状态：上架体检 **0 ERROR / 0 WARN**；4 个脚本均用样例实测通过；零第三方依赖、不联网、只读、不执行被分析代码；配 MIT LICENSE、marketplace.json、before/after 证据（`evidence/examples.json`）、4 个 zip 包（`dist/`）。
+
+## 3. 上架状态
+
+| 渠道 | 状态 | 凭证 |
+|---|---|---|
+| **skillbay.sh** | ✅ 4 个均已提交审核（HTTP 201） | 回执：`b0o12s9nn07opglf`、`b6iwzxxvg7mbf7ia`、`gop02eo6htt7qx8y`、`z148tr85a6nxphem`，详见 `evidence/submission-receipts.json` |
+| **ClawHub** | ⏳ 4 个 dry-run 全部通过；设备码授权后自动发布 | 需浏览器确认一次设备授权（OAuth 无法代点） |
+| **skills.sh / skillstore.io / skillsmd.dev / skills.re** | ⏸ 需公开 GitHub 仓库 URL | 本地仓库已就绪（3 commits，25 文件），等待推送 |
+| **skillhubz** | ❌ 官方已关闭投稿（HTTP 410） | — |
+| **扣子 Coze / 腾讯 SkillHub** | ⏸ 需商家入驻 / 实名认证 + GitHub 绑定 | 国内付费渠道，后续可选 |
+
+## 4. 一键收尾命令
+
+```bash
+# ClawHub 授权后（脚本已钉死注册地址，会发布 4 个技能并回读）
+bash scripts/publish_clawhub.sh
+
+# 推到公开 GitHub 后，自动索引型渠道即可收录
+git remote add origin <你的仓库URL> && git push -u origin main
+```
