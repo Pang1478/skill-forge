@@ -1,0 +1,19 @@
+{
+  "platform": "skillbay.sh",
+  "endpoint": "https://skillbay.sh/api/v1/submissions/quick",
+  "contactEmail": "282015619@qq.com",
+  "contactName": "Skill Forge",
+  "price": "0 (free)",
+  "submittedAt": "2026-12-25T22:59:09Z ~ 22:59:18Z",
+  "receipts": [
+    {"skill": "owasp-api-security-review", "id": "b0o12s9nn07opglf", "status": "new", "createdAt": "2026-12-25T22:59:09.831Z"},
+    {"skill": "pytest-contract-tests", "id": "b6iwzxxvg7mbf7ia", "status": "new", "createdAt": "2026-12-25T22:59:12.689Z"},
+    {"skill": "release-notes-from-diff", "id": "gop02eo6htt7qx8y", "status": "new", "createdAt": "2026-12-25T22:59:15.168Z"},
+    {"skill": "sql-query-guard", "id": "z148tr85a6nxphem", "status": "new", "createdAt": "2026-12-25T22:59:18.114Z"}
+  ],
+  "nextSteps": [
+    "人工审核中；若审核方认为有潜力，会发邮件联系补充 before/after 证据（见 evidence/examples.json）与专业背景说明，并发卖家邀请",
+    "接受后免费技能直接上线；想收费需在邮件链接中设置卖家账户并绑定 Stripe 收款",
+    "把仓库推到公开 GitHub 后可再自动进入 skills.sh / SkillsMP 等索引目录"
+  ]
+}

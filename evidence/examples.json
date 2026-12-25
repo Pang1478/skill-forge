@@ -1,0 +1,34 @@
+[
+  {
+    "skill": "owasp-api-security-review",
+    "prompt": "审查这个 FastAPI 订单接口有没有安全问题：@app.get('/orders/{order_id}') def get_order(order_id: int, user=Depends(get_current_user)): return db.query(Order).filter(Order.id == order_id).first()",
+    "without": "这段代码使用了 Depends(get_current_user) 做登录校验，基本安全。建议注意输入校验、使用 HTTPS、加限流，并避免在响应中返回敏感字段。整体没有明显高危问题。",
+    "with": "[BLOCK] Critical · OWASP API1 BOLA · file: main.py:2\n- 触发条件：已登录用户 A 请求 GET /orders/<用户B的订单ID>，因过滤条件只有 Order.id == order_id，可读取任意用户订单。\n- 影响：水平越权，泄露他人订单与收货信息。\n- 修复：db.query(Order).filter(Order.id == order_id, Order.user_id == user.id).first()；查不到返回 404 而非 403（避免资源枚举）。\n- 验证：以用户 A 令牌请求用户 B 订单 ID 应返回 404，请求自身订单返回 200。\n- 门禁：存在 1 项 Critical，阻断发布。另核查：get_current_user 是否校验签名/过期；响应 schema 是否白名单。",
+    "notes": "无技能时把「已登录」误判为「已授权」，这是 BOLA 最典型的漏检；有技能时定位到行号、给出框架级修复与验证用例。",
+    "model": "claude-opus-6"
+  },
+  {
+    "skill": "pytest-contract-tests",
+    "prompt": "给 charge(amount) 函数写 pytest 测试并审查现有测试 test_charge_ok: result = charge(10) 是否有问题。",
+    "without": "可以写如下测试：\ndef test_charge_ok():\n    result = charge(10)\n    assert result\n另外建议补充异常测试和 mock 外部依赖以提高覆盖率。",
+    "with": "现有测试判为 [High] NO-ASSERT：assert result 对返回 0/空对象/False 都会误判通过，且未验证副作用。\n按契约矩阵重写（覆盖正常+边界+异常）：\n@pytest.mark.parametrize(('amount','expected'), [(0,'rejected'),(1,'accepted'),(-1,'rejected')], ids=['zero','min_valid','negative'])\ndef test_charge_amount_boundary(charge_service, amount, expected):\n    assert charge_service.charge(amount).status == expected\n\ndef test_charge_gateway_timeout_rolls_back(charge_service, failing_gateway):\n    with pytest.raises(GatewayTimeout, match='timeout'):\n        charge_service.charge(10)\n    assert charge_service.get_last_order() is None\n说明：mock 仅注入不可控的网关边界，保留真实 Service 逻辑；不使用 time.sleep。",
+    "notes": "体现「断言行为不断言实现」「mock 只用于不可控边界」的具体判断，而非泛泛谈覆盖率。",
+    "model": "claude-opus-6"
+  },
+  {
+    "skill": "release-notes-from-diff",
+    "prompt": "根据这几条提交写 1.3.0 的发布说明：a1b2c3d feat(api)!: remove include=password_hash from GET /v1/users；c4d5e6f fix(auth): prevent refresh token race；d7e8e9a refactor(parser): simplify tokenizer。",
+    "without": "## 1.3.0 更新内容\n- 移除了 GET /v1/users 的 include=password_hash 参数\n- 修复了刷新令牌竞态问题\n- 重构了解析器，简化代码\n- 其他小优化与 bug 修复",
+    "with": "## [1.3.0] - 2026-12-26\n> 破坏性 API 变更 + 认证竞态修复；无数据库迁移。\n\n### 升级影响\n- 移除 `GET /v1/users` 的 `include=password_hash` 参数，调用方需改用 `/v1/users/me`。\n\n### 破坏性变更\n- **api**: 移除 `include=password_hash`（`a1b2c3d`）\n  - 迁移步骤：将客户端请求改为 `GET /v1/users/me`，并清理日志中该字段的落盘。\n\n### 修复\n- **auth**: 修复并发刷新令牌导致的重复吊销（`c4d5e6f`）\n\n### 重构与内部改进（不对外）\n- parser 简化分词逻辑（`d7e8e9a`）\n\n> 发布前需对照 diff 核实影响面；上述为分组草稿。",
+    "notes": "识别 `!` 破坏性标记并置顶、给迁移步骤，把 refactor 从对外变更中分离，不会凭空编造「其他优化」。",
+    "model": "claude-opus-6"
+  },
+  {
+    "skill": "sql-query-guard",
+    "prompt": "审查这条 SQL：SELECT * FROM orders WHERE DATE(created_at) = '2026-12-26' AND name LIKE '%abc' LIMIT 10 OFFSET 5000; 以及 UPDATE orders SET status = 'cancelled';",
+    "without": "第一条 SQL 使用了 SELECT * 和 LIKE 前导通配符，可能导致性能较差，建议只查需要的字段并考虑加索引。第二条 UPDATE 没有加 WHERE，请确认是否符合预期。",
+    "with": "[BLOCK] Critical · 语句 #2：UPDATE orders SET status='cancelled' 缺少 WHERE，将更新全表。先备份，用 SELECT COUNT(*) 确认影响行数，在事务内加精确条件（如 WHERE id = :order_id AND status='pending'）并核对 ROW_COUNT()=1 后提交。\n\n[High] 语句 #1 三项：\n1) WHERE DATE(created_at)='...' 对列套函数使索引失效 → 改写为 created_at >= '2026-12-26' AND created_at < '2026-12-27'；\n2) LIKE '%abc' 前导通配符无法用最左前缀 → 后缀冗余列或全文/倒排索引；\n3) OFFSET 5000 深分页丢弃前 5000 行 → 游标分页 WHERE id > :last_id ORDER BY id LIMIT 10。\n[Medium] SELECT * → 显式列清单，减少回表并避免新增列破坏下游。\n验证：对改写前后执行 EXPLAIN (ANALYZE, BUFFERS)，确认扫描行数下降且结果集等价；当前缺少表结构与索引定义，暂不承诺提速倍数。",
+    "notes": "把「正确性/阻断项」与「性能优化」分开，给出可验证的 EXPLAIN 关注点，并明确不掌握表结构时不编造索引与提速倍数。",
+    "model": "claude-opus-6"
+  }
+]
