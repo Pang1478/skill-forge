@@ -15,5 +15,11 @@
     "人工审核中；若审核方认为有潜力，会发邮件联系补充 before/after 证据（见 evidence/examples.json）与专业背景说明，并发卖家邀请",
     "接受后免费技能直接上线；想收费需在邮件链接中设置卖家账户并绑定 Stripe 收款",
     "把仓库推到公开 GitHub 后可再自动进入 skills.sh / SkillsMP 等索引目录"
-  ]
+  ],
+  "additionalChannels": {
+    "localGit": "已初始化并提交 075405f（24 个文件），等待推送到公开 GitHub",
+    "clawhub": "设备码登录已启动，4 个技能 dry-run 全部通过（Would publish @1.0.0）；待本人打开 https://clawhub.ai/cli/device 输入 NSED-QZZ4 后运行 scripts/publish_clawhub.sh",
+    "skillhubz": "POST https://skl.bz/api/submit 返回 410 Skill submissions are closed，已排除",
+    "skillbayWanted": "悬赏板当前为空，暂无可接单需求"
+  }
 }
