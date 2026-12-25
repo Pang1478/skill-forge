@@ -3,7 +3,7 @@
 # 使用前先执行：npx -y --registry=https://registry.npmjs.org clawhub@latest login --device --no-browser
 set -euo pipefail
 cd "$(dirname "$0")/.."
-CLAW="npx -y --registry=https://registry.npmjs.org clawhub@latest"
+CLAW="npx -y --registry=https://registry.npmjs.org clawhub@latest --site https://clawhub.ai --registry https://clawhub.ai"
 $CLAW whoami
 for s in owasp-api-security-review pytest-contract-tests release-notes-from-diff sql-query-guard; do
   echo "=== publishing $s ==="

@@ -18,7 +18,7 @@
   ],
   "additionalChannels": {
     "localGit": "已初始化并提交 075405f（24 个文件），等待推送到公开 GitHub",
-    "clawhub": "设备码登录已启动，4 个技能 dry-run 全部通过（Would publish @1.0.0）；待本人打开 https://clawhub.ai/cli/device 输入 NSED-QZZ4 后运行 scripts/publish_clawhub.sh",
+    "clawhub": "首次设备码 NSED-QZZ4 因 CLI 自动发现的注册地址偏差报 Invalid device token response；已改为显式 --site/--registry https://clawhub.ai 重试，新设备码 52J9-A6RM 等待授权；4 个技能 dry-run 全部通过（Would publish @1.0.0），授权后运行 scripts/publish_clawhub.sh",
     "skillhubz": "POST https://skl.bz/api/submit 返回 410 Skill submissions are closed，已排除",
     "skillbayWanted": "悬赏板当前为空，暂无可接单需求"
   }
