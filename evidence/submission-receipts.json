@@ -1,25 +1,40 @@
 {
   "platform": "skillbay.sh",
-  "endpoint": "https://skillbay.sh/api/v1/submissions/quick",
   "contactEmail": "282015619@qq.com",
   "contactName": "Skill Forge",
-  "price": "0 (free)",
-  "submittedAt": "2026-12-25T22:59:09Z ~ 22:59:18Z",
-  "receipts": [
-    {"skill": "owasp-api-security-review", "id": "b0o12s9nn07opglf", "status": "new", "createdAt": "2026-12-25T22:59:09.831Z"},
-    {"skill": "pytest-contract-tests", "id": "b6iwzxxvg7mbf7ia", "status": "new", "createdAt": "2026-12-25T22:59:12.689Z"},
-    {"skill": "release-notes-from-diff", "id": "gop02eo6htt7qx8y", "status": "new", "createdAt": "2026-12-25T22:59:15.168Z"},
-    {"skill": "sql-query-guard", "id": "z148tr85a6nxphem", "status": "new", "createdAt": "2026-12-25T22:59:18.114Z"}
-  ],
+  "price": "0 (free，卖家邀请+Stripe 绑定后可挂价)",
+  "quickSubmissions": {
+    "endpoint": "https://skillbay.sh/api/v1/submissions/quick",
+    "submittedAt": "2026-12-25T22:59:09Z ~ 22:59:18Z",
+    "note": "仅含 SKILL.md 与联系方式；已被下方完整包提交补充",
+    "receipts": [
+      {"skill": "owasp-api-security-review", "id": "b0o12s9nn07opglf", "status": "new", "createdAt": "2026-12-25T22:59:09.831Z"},
+      {"skill": "pytest-contract-tests", "id": "b6iwzxxvg7mbf7ia", "status": "new", "createdAt": "2026-12-25T22:59:12.689Z"},
+      {"skill": "release-notes-from-diff", "id": "gop02eo6htt7qx8y", "status": "new", "createdAt": "2026-12-25T22:59:15.168Z"},
+      {"skill": "sql-query-guard", "id": "z148tr85a6nxphem", "status": "new", "createdAt": "2026-12-25T22:59:18.114Z"}
+    ]
+  },
+  "fullSubmissions": {
+    "endpoint": "https://skillbay.sh/api/v1/submissions",
+    "submittedAt": "2026-12-25T23:57:16Z ~ 23:57:25Z",
+    "note": "审核主路径：单顶层目录 zip（SKILL.md + scripts + references）+ 同 prompt 的 before/after 实证 + 细分专业背景；全部 HTTP 201",
+    "receipts": [
+      {"skill": "owasp-api-security-review", "id": "x9sos98ku1w8vin8", "title": "OWASP API Security Review", "status": "new", "createdAt": "2026-12-25T23:57:16.559Z"},
+      {"skill": "pytest-contract-tests", "id": "mjzurhmdb40nvd8v", "title": "Pytest Contract Tests", "status": "new", "createdAt": "2026-12-25T23:57:19.565Z"},
+      {"skill": "release-notes-from-diff", "id": "flcyoo8dbupc8pfo", "title": "Release Notes From Diff", "status": "new", "createdAt": "2026-12-25T23:57:22.359Z"},
+      {"skill": "sql-query-guard", "id": "i5vp7i23v4p18pjq", "title": "SQL Query Guard", "status": "new", "createdAt": "2026-12-25T23:57:25.028Z"}
+    ]
+  },
   "nextSteps": [
-    "人工审核中；若审核方认为有潜力，会发邮件联系补充 before/after 证据（见 evidence/examples.json）与专业背景说明，并发卖家邀请",
+    "人工审核中；完整提交的 worked examples 是首要审核信号，通过会发卖家邀请到 282015619@qq.com",
     "接受后免费技能直接上线；想收费需在邮件链接中设置卖家账户并绑定 Stripe 收款",
-    "把仓库推到公开 GitHub 后可再自动进入 skills.sh / SkillsMP 等索引目录"
+    "把仓库推到公开 GitHub 后，运行 python3 scripts/publish_indexers.py --repo <URL> 完成索引型渠道提交"
   ],
   "additionalChannels": {
-    "localGit": "已初始化并提交 075405f（24 个文件），等待推送到公开 GitHub",
-    "clawhub": "首次设备码 NSED-QZZ4 因 CLI 自动发现的注册地址偏差报 Invalid device token response；已改为显式 --site/--registry https://clawhub.ai 重试，新设备码 52J9-A6RM 等待授权；4 个技能 dry-run 全部通过（Would publish @1.0.0），授权后运行 scripts/publish_clawhub.sh",
+    "localGit": "已初始化并提交 4 commits；无 GitHub 账号凭据，无法代建仓库或代推送",
+    "clawhub": "4 个技能 dry-run 全部通过（Would publish @1.0.0）；设备码授权需在浏览器由本人确认，脚本 scripts/publish_clawhub.sh 已钉死注册地址并带超时重试",
     "skillhubz": "POST https://skl.bz/api/submit 返回 410 Skill submissions are closed，已排除",
-    "skillbayWanted": "悬赏板当前为空，暂无可接单需求"
+    "skillbayWanted": "悬赏板当前为空，暂无可接单需求",
+    "newProbes": "agentskills.in、skills.re、agenthub 均要求公开 GitHub 仓库 URL；agenthub /api/submit 实测 404"
   }
 }

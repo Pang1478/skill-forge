@@ -24,8 +24,12 @@ skill-forge/
 ├── scripts/
 │   ├── preflight.py                 # 上架体检
 │   ├── build_package.py             # 打包 zip（SKILL.md 在包根）
-│   └── publish.py                   # 提交到 skillbay 公开接口
+│   ├── publish.py                   # 提交到 skillbay quick 接口
+│   ├── publish_full.py              # 提交完整包 + before/after 实证（审核主路径）
+│   ├── publish_indexers.py          # 公开仓库后一键提交索引型渠道
+│   └── publish_clawhub.sh           # ClawHub 一键发布（已钉死注册地址）
 ├── evidence/examples.json           # 审核用 before/after 证据
+├── evidence/submission-receipts.json# 全部提交回执
 └── dist/*.zip                       # 打包产物
 ```
 
@@ -50,16 +54,19 @@ cp -r skills/owasp-api-security-review ~/.claude/skills/
 ## 上架步骤
 
 1. **公开仓库后（自动索引型）**：把本目录推到 GitHub，设置 topics：`agent-skills`、`claude-skills`、`skill-md`、`owasp`、`pytest`、`sql`。skills.sh / SkillsMP / claude-plugins.dev 会自动收录。
-2. **无需账号提交（skillbay.sh）**：
+2. **无需账号提交（skillbay.sh）**：完整包 + before/after 实证是审核主路径，先 dry-run 再 `--confirm`
    ```bash
-   python3 scripts/publish.py --name "你的署名" --email "you@example.com" --price 0
+   python3 scripts/publish_full.py --name "你的署名" --email "you@example.com" --confirm
    ```
    付费技能需先通过审核并获得卖家邀请、绑定 Stripe 后设置价格。
-3. **ClawHub（需本人登录）**：
+3. **公开仓库后一键提交索引型渠道**：
+   ```bash
+   python3 scripts/publish_indexers.py --repo https://github.com/<owner>/<repo> --confirm
+   ```
+4. **ClawHub（需本人设备码授权）**：
    ```bash
    npm i -g clawhub && clawhub login
-   clawhub sync --root ./skills --all --dry-run
-   clawhub sync --root ./skills --all
+   bash scripts/publish_clawhub.sh
    ```
    注意：ClawHub 采用 MIT-0，**不支持付费技能**。
 4. **付费市场**：Agensi（70/30，$5–25）、AISkillDB（20% 佣金）需注册卖家账户后提交。

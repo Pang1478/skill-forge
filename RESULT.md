@@ -1,6 +1,6 @@
 # 交付结果总览
 
-> 更新时间：2026-12-26 07:23 · 联系邮箱：282015619@qq.com
+> 更新时间：2026-12-26 08:00 · 联系邮箱：282015619@qq.com
 
 ## 1. 全网需求调研
 
@@ -21,18 +21,23 @@
 
 | 渠道 | 状态 | 凭证 |
 |---|---|---|
-| **skillbay.sh** | ✅ 4 个均已提交审核（HTTP 201） | 回执：`b0o12s9nn07opglf`、`b6iwzxxvg7mbf7ia`、`gop02eo6htt7qx8y`、`z148tr85a6nxphem`，详见 `evidence/submission-receipts.json` |
-| **ClawHub** | ⏳ 4 个 dry-run 全部通过；设备码授权后自动发布 | 需浏览器确认一次设备授权（OAuth 无法代点） |
-| **skills.sh / skillstore.io / skillsmd.dev / skills.re** | ⏸ 需公开 GitHub 仓库 URL | 本地仓库已就绪（3 commits，25 文件），等待推送 |
+| **skillbay.sh（完整包 + before/after 实证）** | ✅ 4 个均已提交审核（HTTP 201），审核主路径 | `x9sos98ku1w8vin8`、`mjzurhmdb40nvd8v`、`flcyoo8dbupc8pfo`、`i5vp7i23v4p18pjq` |
+| **skillbay.sh（quick 补充提交）** | ✅ 4 个均已提交（HTTP 201） | `b0o12s9nn07opglf`、`b6iwzxxvg7mbf7ia`、`gop02eo6htt7qx8y`、`z148tr85a6nxphem` |
+| **ClawHub** | ⏳ 4 个 dry-run 全部通过；自动发布脚本已就绪 | 需本人浏览器确认一次设备码（OAuth 无法代点） |
+| **skills.sh / skillstore.io / skillsmd.dev / skills.re / agentskills.in** | ⏸ 全部要求公开 GitHub 仓库 URL | 本环境无 GitHub 账号凭据，无法代建仓库；`scripts/publish_indexers.py` 已就绪 |
 | **skillhubz** | ❌ 官方已关闭投稿（HTTP 410） | — |
 | **扣子 Coze / 腾讯 SkillHub** | ⏸ 需商家入驻 / 实名认证 + GitHub 绑定 | 国内付费渠道，后续可选 |
 
 ## 4. 一键收尾命令
 
 ```bash
-# ClawHub 授权后（脚本已钉死注册地址，会发布 4 个技能并回读）
-bash scripts/publish_clawhub.sh
+# 有 GitHub 仓库 URL 后：推送 + 索引型渠道一键提交
+git remote add origin https://github.com/<owner>/<repo>.git && git push -u origin main
+python3 scripts/publish_indexers.py --repo https://github.com/<owner>/<repo> --confirm
+npx skills add <owner>/<repo>   # 给 skills.sh 播种安装量
 
-# 推到公开 GitHub 后，自动索引型渠道即可收录
-git remote add origin <你的仓库URL> && git push -u origin main
+# ClawHub 授权后（脚本已钉死注册地址，带超时重试，会发布 4 个技能并回读）
+bash scripts/publish_clawhub.sh
 ```
+
+**为什么必须有一个 GitHub 凭据**：本沙箱 `gh auth status` 未登录，系统凭据助手也无 GitHub token；而 GitHub 建仓库/推送、ClawHub 设备码授权都需要账号身份，无法在不代注册、不编造 token 的前提下完成。全部无需身份凭据的提交已跑完（skillbay 8 条回执，其中 4 条为完整包 +实证）。
