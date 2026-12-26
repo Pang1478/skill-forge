@@ -1,6 +1,6 @@
 # 交付结果总览
 
-> 更新时间：2026-12-26 08:00 · 联系邮箱：282015619@qq.com
+> 更新时间：2026-12-26 08:55 · 联系邮箱：282015619@qq.com · 公开仓库：https://github.com/Pang1478/skill-forge
 
 ## 1. 全网需求调研
 
@@ -23,21 +23,25 @@
 |---|---|---|
 | **skillbay.sh（完整包 + before/after 实证）** | ✅ 4 个均已提交审核（HTTP 201），审核主路径 | `x9sos98ku1w8vin8`、`mjzurhmdb40nvd8v`、`flcyoo8dbupc8pfo`、`i5vp7i23v4p18pjq` |
 | **skillbay.sh（quick 补充提交）** | ✅ 4 个均已提交（HTTP 201） | `b0o12s9nn07opglf`、`b6iwzxxvg7mbf7ia`、`gop02eo6htt7qx8y`、`z148tr85a6nxphem` |
-| **ClawHub** | ⏸ 授权成功（`@Pang1478`），但发布被平台拦截 | `HTTP 400 GitHub account must be at least 14 days old to publish skills`；满 14 天后运行 `bash scripts/publish_clawhub.sh` |
-| **skills.sh / skillstore.io / skillsmd.dev / skills.re / agentskills.in** | ⏸ 全部要求公开 GitHub 仓库 URL | 本环境无 GitHub 账号凭据，无法代建仓库；`scripts/publish_indexers.py` 已就绪 |
+| **GitHub 公开仓库** | ✅ 已推送 main（8 个 commit，`e999e21` 为 HEAD） | `https://github.com/Pang1478/skill-forge`；`.claude-plugin/marketplace.json` 的 `owner.url` 已改为真实地址 |
+| **skillstore.io** | ✅ 已提交，处理中（预计 5–10 分钟，识别 4 个技能） | `320a92e3-7717-4304-a548-bb651c75071b`；`https://skillstore.io/submissions/320a92e3-7717-4304-a548-bb651c75071b` |
+| **skills.re** | ✅ 4 个技能已通过 GitHub Import 排队处理 | 源 `Pang1478/skill-forge @ main`，无无效技能 |
+| **skillsmd.dev** | ❌ 本机网络代理 `CONNECT 502`，未送达 | 换网络后重跑 `python3 scripts/publish_indexers.py --repo https://github.com/Pang1478/skill-forge --confirm` |
+| **skills.sh** | ⏸ 播种安装量受本机代理 502 阻塞 | 网络恢复后运行 `npx skills add Pang1478/skill-forge` |
+| **agentskills.in** | ❌ `/submit` 页面返回 404，已排除 | — |
+| **ClawHub** | ⏸ 授权成功（`@Pang1478`），但发布被平台拦截 | `HTTP 400 GitHub account must be at least 14 days old to publish skills`；账号 2026-12-25 09:21（北京时间）注册，满 14 天为 **2026-01-08 09:21 之后**，届时运行 `bash scripts/publish_clawhub.sh` |
 | **skillhubz** | ❌ 官方已关闭投稿（HTTP 410） | — |
 | **扣子 Coze / 腾讯 SkillHub** | ⏸ 需商家入驻 / 实名认证 + GitHub 绑定 | 国内付费渠道，后续可选 |
 
 ## 4. 一键收尾命令
 
 ```bash
-# 有 GitHub 仓库 URL 后：推送 + 索引型渠道一键提交
-git remote add origin https://github.com/<owner>/<repo>.git && git push -u origin main
-python3 scripts/publish_indexers.py --repo https://github.com/<owner>/<repo> --confirm
-npx skills add <owner>/<repo>   # 给 skills.sh 播种安装量
+# 仓库已推送；网络恢复后补跑 skillsmd.dev 与 skills.sh 播种
+python3 scripts/publish_indexers.py --repo https://github.com/Pang1478/skill-forge --confirm
+npx skills add Pang1478/skill-forge
 
-# ClawHub 授权后（脚本已钉死注册地址，带超时重试，会发布 4 个技能并回读）
+# ClawHub 账号满 14 天后（北京时间 2026-01-08 09:21 之后）
 bash scripts/publish_clawhub.sh
 ```
 
-**为什么必须有一个 GitHub 凭据**：本沙箱 `gh auth status` 未登录，系统凭据助手也无 GitHub token；而 GitHub 建仓库/推送、ClawHub 设备码授权都需要账号身份，无法在不代注册、不编造 token 的前提下完成。全部无需身份凭据的提交已跑完（skillbay 8 条回执，其中 4 条为完整包 +实证）。
+GitHub 账号 `@Pang1478` 与 fine-grained token 由用户本人完成，仓库已推送并回读验证；skillbay 8 条回执（含 4 条完整包 + before/after 实证）、skillstore.io 与 skills.re 均已提交，审核结果发往 `282015619@qq.com`。若 skillbay 审核方要求补作品链接，直接提供 `https://github.com/Pang1478/skill-forge`。
