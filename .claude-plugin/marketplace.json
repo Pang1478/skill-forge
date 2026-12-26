@@ -2,7 +2,7 @@
   "name": "skill-forge",
   "owner": {
     "name": "Skill Forge",
-    "url": "https://github.com/skill-forge/skill-forge"
+    "url": "https://github.com/Pang1478/skill-forge"
   },
   "metadata": {
     "description": "四个高需求、零依赖、可上架的 Agent Skills：API 安全审查、pytest 契约测试、发布说明生成、SQL 查询审查",
