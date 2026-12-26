@@ -25,16 +25,53 @@
       {"skill": "sql-query-guard", "id": "i5vp7i23v4p18pjq", "title": "SQL Query Guard", "status": "new", "createdAt": "2026-12-25T23:57:25.028Z"}
     ]
   },
+  "githubRepository": {
+    "url": "https://github.com/Pang1478/skill-forge",
+    "branch": "main",
+    "head": "e999e21",
+    "owner": "Pang1478",
+    "note": "2026-12-26 08:49 推送成功并回读验证；marketplace.json owner.url 已改为真实仓库地址；publish_clawhub.sh 保留 100755 可执行位"
+  },
+  "indexerSubmissions": {
+    "skillstore.io": {
+      "status": "pending / processing",
+      "submission_id": "320a92e3-7717-4304-a548-bb651c75071b",
+      "status_url": "https://skillstore.io/submissions/320a92e3-7717-4304-a548-bb651c75071b",
+      "estimated_skills": 4,
+      "submittedAt": "2026-12-26T00:50:29Z"
+    },
+    "skills.re": {
+      "status": "queued",
+      "method": "GitHub Import",
+      "repo": "Pang1478/skill-forge @ main",
+      "skills_found": 4,
+      "invalid_skipped": 0
+    },
+    "skillsmd.dev": {
+      "status": "blocked",
+      "reason": "本机网络代理 CONNECT tunnel failed: 502 Bad Gateway，重试后仍不可达"
+    },
+    "skills.sh": {
+      "status": "blocked",
+      "reason": "npx skills add Pang1478/skill-forge 克隆时本机代理 CONNECT 502；网络恢复后重跑"
+    },
+    "agentskills.in": {
+      "status": "excluded",
+      "reason": "/submit 页面 404 Page not found"
+    }
+  },
   "nextSteps": [
     "人工审核中；完整提交的 worked examples 是首要审核信号，通过会发卖家邀请到 282015619@qq.com",
     "接受后免费技能直接上线；想收费需在邮件链接中设置卖家账户并绑定 Stripe 收款",
-    "把仓库推到公开 GitHub 后，运行 python3 scripts/publish_indexers.py --repo <URL> 完成索引型渠道提交"
+    "若 skillbay 审核方要求作品/专业背景链接，提供 https://github.com/Pang1478/skill-forge",
+    "网络恢复后补跑 skillsmd.dev 提交与 npx skills add Pang1478/skill-forge 播种安装量",
+    "北京时间 2026-01-08 09:21 之后运行 bash scripts/publish_clawhub.sh 发布 ClawHub"
   ],
   "additionalChannels": {
-    "localGit": "已初始化并提交 4 commits；无 GitHub 账号凭据，无法代建仓库或代推送",
-    "clawhub": "设备码授权成功，CLI 已登录 @Pang1478；首个技能发布被平台规则拦截：HTTP 400 GitHub account must be at least 14 days old to publish skills。需账号满 14 天后运行 bash scripts/publish_clawhub.sh（登录态已持久化，4 个技能 dry-run 全通过）",
+    "localGit": "已推送到公开 GitHub 仓库 Pang1478/skill-forge（main，8 个 commit）",
+    "clawhub": "设备码授权成功，CLI 已登录 @Pang1478；首个技能发布被平台规则拦截：HTTP 400 GitHub account must be at least 14 days old to publish skills。账号注册于 2026-12-25T01:21:12Z，满 14 天为北京时间 2026-01-08 09:21:12 之后；届时运行 bash scripts/publish_clawhub.sh（登录态已持久化，4 个技能 dry-run 全通过）",
     "skillhubz": "POST https://skl.bz/api/submit 返回 410 Skill submissions are closed，已排除",
     "skillbayWanted": "悬赏板当前为空，暂无可接单需求",
-    "newProbes": "agentskills.in、skills.re、agenthub 均要求公开 GitHub 仓库 URL；agenthub /api/submit 实测 404"
+    "newProbes": "agentskills.in /submit 返回 404；skills.re 已通过 GitHub Import 提交 4 个技能；agenthub /api/submit 实测 404"
   }
 }
