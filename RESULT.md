@@ -23,7 +23,7 @@
 |---|---|---|
 | **skillbay.sh（完整包 + before/after 实证）** | ✅ 4 个均已提交审核（HTTP 201），审核主路径 | `x9sos98ku1w8vin8`、`mjzurhmdb40nvd8v`、`flcyoo8dbupc8pfo`、`i5vp7i23v4p18pjq` |
 | **skillbay.sh（quick 补充提交）** | ✅ 4 个均已提交（HTTP 201） | `b0o12s9nn07opglf`、`b6iwzxxvg7mbf7ia`、`gop02eo6htt7qx8y`、`z148tr85a6nxphem` |
-| **ClawHub** | ⏳ 4 个 dry-run 全部通过；自动发布脚本已就绪 | 需本人浏览器确认一次设备码（OAuth 无法代点） |
+| **ClawHub** | ⏸ 授权成功（`@Pang1478`），但发布被平台拦截 | `HTTP 400 GitHub account must be at least 14 days old to publish skills`；满 14 天后运行 `bash scripts/publish_clawhub.sh` |
 | **skills.sh / skillstore.io / skillsmd.dev / skills.re / agentskills.in** | ⏸ 全部要求公开 GitHub 仓库 URL | 本环境无 GitHub 账号凭据，无法代建仓库；`scripts/publish_indexers.py` 已就绪 |
 | **skillhubz** | ❌ 官方已关闭投稿（HTTP 410） | — |
 | **扣子 Coze / 腾讯 SkillHub** | ⏸ 需商家入驻 / 实名认证 + GitHub 绑定 | 国内付费渠道，后续可选 |

@@ -32,7 +32,7 @@
   ],
   "additionalChannels": {
     "localGit": "已初始化并提交 4 commits；无 GitHub 账号凭据，无法代建仓库或代推送",
-    "clawhub": "4 个技能 dry-run 全部通过（Would publish @1.0.0）；设备码授权需在浏览器由本人确认，脚本 scripts/publish_clawhub.sh 已钉死注册地址并带超时重试",
+    "clawhub": "设备码授权成功，CLI 已登录 @Pang1478；首个技能发布被平台规则拦截：HTTP 400 GitHub account must be at least 14 days old to publish skills。需账号满 14 天后运行 bash scripts/publish_clawhub.sh（登录态已持久化，4 个技能 dry-run 全通过）",
     "skillhubz": "POST https://skl.bz/api/submit 返回 410 Skill submissions are closed，已排除",
     "skillbayWanted": "悬赏板当前为空，暂无可接单需求",
     "newProbes": "agentskills.in、skills.re、agenthub 均要求公开 GitHub 仓库 URL；agenthub /api/submit 实测 404"
